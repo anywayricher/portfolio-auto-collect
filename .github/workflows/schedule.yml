@@ -1,8 +1,8 @@
 name: Portfolio Auto Collect
 
 on:
-  push:  # 파일 업데이트할 때마다 실행
-  workflow_dispatch:  # 수동 실행
+  push:
+  workflow_dispatch:
   schedule:
     - cron: '0 6 * * *'
     - cron: '35 15 * * *'
@@ -11,12 +11,12 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       
       - name: Set up Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.9'
+          python-version: '3.11'
       
       - name: Install dependencies
         run: |
