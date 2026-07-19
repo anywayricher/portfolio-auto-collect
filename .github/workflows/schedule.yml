@@ -1,9 +1,11 @@
 name: Portfolio Auto Collect
 
 on:
+  push:  # 파일 업데이트할 때마다 실행
+  workflow_dispatch:  # 수동 실행
   schedule:
-    - cron: '0 6 * * *'    # 매일 06:00 UTC (한국시간 15:00)
-    - cron: '35 15 * * *'  # 매일 15:35 UTC (다음날 00:35)
+    - cron: '0 6 * * *'
+    - cron: '35 15 * * *'
 
 jobs:
   collect:
